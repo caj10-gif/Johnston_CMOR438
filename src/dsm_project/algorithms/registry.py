@@ -13,7 +13,17 @@ EstimatorFactory = Callable[..., Any]
 # reviewed implementations here; trusted-library references do not belong in
 # this mapping.
 STUDENT_ALGORITHMS: dict[str, EstimatorFactory] = {
-    "batch_linear_regression": BatchLinearRegressor,
+    "batch_linear_regression": BatchLinearRegressor,    
+#    "student_linear_regression": LinearRegressor,
+#    "student_logistic_regression": LogisticRegressor,
+#    "student_knn": KNN,
+#    "student_cart": DecisionTree,
+#    "student_random_forest": RandomForest,
+#    "student_gradient_boosting": GradientBoosting,
+#    "student_mlp": MLP,
+#    "student_pca": PCA,
+#    "student_kmeans": KMeans,
+#    "student_dbscan": DBSCAN, 
 }
 
 
