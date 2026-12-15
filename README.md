@@ -8,7 +8,7 @@ It uses daily weather data for Houston, Texas (01/01/2020 through 12/31/2024, in
 Clone the repository and open the project root folder in VS Code:
 
 powershell
-git clone YOUR-REPOSITORY-URL
+git clone (https://github.com/caj10-gif/Johnston_CMOR438.git)
 cd Johnston_CMOR438
 uv sync --locked
 uv run python scripts/setup_project.py
