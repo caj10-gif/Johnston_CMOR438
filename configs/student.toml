@@ -1,0 +1,42 @@
+[project]
+name = "Houston Daily Weather Monitoring Toolkit"
+intended_user = "Individual student project (CMOR 438)"
+
+[dataset]
+adapter = "csv"
+path = "data/local/houston_weather_daily.csv"
+name = "Open-Meteo Houston Daily Weather"
+source = "Open-Meteo Historical Weather API (https://archive-api.open-meteo.com/v1/archive)"
+license = "CC BY 4.0 (docs/DATASET_CARD.md)"
+observation_unit = "One calendar day in Houston, TX (29.7604, -95.3698)"
+identifier = "time"
+feature_columns = [
+    "weather_code (wmo code)",
+    "temperature_2m_max (Â°C)",
+    "temperature_2m_min (Â°C)",
+    "apparent_temperature_mean (Â°C)",
+    "precipitation_sum (mm)",
+    "wind_speed_10m_max (km/h)",
+    "wind_gusts_10m_max (km/h)",
+    "shortwave_radiation_sum (MJ/mÂ²)",
+]
+
+[tasks.regression]
+name = "Predict Daily Mean Temperature"
+target = "temperature_2m_mean (Â°C)"
+metric = "root_mean_squared_error"
+
+[tasks.classification]
+name = "Classify Daily Rain Event"
+target = "rain_sum (mm)"
+metric = "balanced_accuracy"
+
+[tasks.unsupervised]
+name = "Investigate Daily Weather Regimes and Anomalies"
+metric = "silhouette_and_stability"
+
+[split]
+random_state = 438
+test_fraction = 0.25
+# group_column = "subject_id"
+# time_column = "measurement_time"
