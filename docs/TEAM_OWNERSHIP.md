@@ -2,24 +2,22 @@
 
 ## Participants
 
-List GitHub handles only. Do not include student IDs, grades, accommodations,
-or private feedback.
+This project was completed individually 
+
+caj10-gif
 
 ## Shared core
 
-Describe decisions, reviews, and integration work owned jointly by the team.
+N/A
 
 ## Individual vertical slices
 
-For each participant, record the user or scientific need, owned interfaces,
-tests, documentation, operations, related issues and pull requests, and
-dependencies on teammates.
+N/A
 
 ## Integration and conflict history
 
-Summarize at least one consequential integration decision. Explain competing
-intentions, evidence used, and the resulting contract.
+N/A
 
 ## Maintenance responsibility
 
-State who investigates defects in each component through final review.
+N/A

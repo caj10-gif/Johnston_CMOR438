@@ -7,6 +7,7 @@ from typing import Self
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
+from sklearn.base import BaseEstimator, RegressorMixin
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -14,7 +15,7 @@ from sklearn.preprocessing import StandardScaler
 from dsm_project.algorithms.baselines import _validated_rows
 
 
-class RidgeWeatherRegressor:
+class RidgeWeatherRegressor(RegressorMixin, BaseEstimator):
     """Predict daily mean temp using standardized ridge regression"""
 
     def __init__(self, alpha: float = 1.0) -> None:

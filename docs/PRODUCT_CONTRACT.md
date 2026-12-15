@@ -15,9 +15,13 @@ Includes expected tasks: regression, classificatin, neural network, trees, PCA, 
 
 ## Dataset suite
 
-For each dataset, record its source, license, observational unit, sampling
-process, time boundary, feature availability, target or unsupervised question,
-and known representativeness limits.
+Weather data set: Houston, Texas Daily Weather Dataset sourced from Open Meteo Historical Weather API. Downloaded as CSV using HTTPS request from the open meteo archive
+Unit: Each row of the dataset is one calendar day of weather variables 
+Sampling: Time range for the data set is 01/01/2020 through 12/31/2024 in central time at the exact coordinates `29.7604, -95.3698`
+Features: weather_code (wmo code), temperature_2m_max (Â°C), temperature_2m_min (Â°C), apparent_temperature_mean (Â°C), precipitation_sum (mm), wind_speed_10m_max (km/h), wind_gusts_10m_max (km/h), shortwave_radiation_sum (MJ/mÂ²)
+Target or unsupervised question: predicts continuous daily regression target, binary rain threshold for classification, unsupervised anomaly features
+Representativeness Limits: dataset is specific to the given coordinates in Houston, can be used to understand Gulf Coast weather patterns
+but should not be generalized to a broader scale than the described boundaries
 
 ## Task-algorithm matrix
 
@@ -65,17 +69,36 @@ notebooks/04-houston-weather-regimes-and-anomalies.ipynb |
 
 ## Evaluation contract
 
-Define development and final-test roles, metrics, uncertainty evidence,
-baselines, selection rules, subgroup or condition slices, and failure thresholds
-before inspecting final-test results.
+Development, Final-test roles: 'config.split' manages data splitting, feature scaling and model fitting
+uses the training split to avoid leaking. final test metrics are given after setting pipeline choices
+Metrics: 
+    root_mean_squared_error: ideal output is low
+    balanced_accuracy: manages class imbalance for precipitation
+    unsupervised: gives cluster level mean feature profiles and anomaly info
+Baselines: baselines and reference models are retained alongside estimators for transparent comparisons
+Uncertainty/slices: error distribution, class balance, false positive/negative, anomaly vs typical days
+Failure thresholds: error flags of 'Nan", shape mismatch, unfitted-state error, and failed structure test
+
 
 ## System interfaces
 
-Define the data boundary, training command, experiment artifact, prediction
-API, user interface, deployment environment, logs, metrics, alerts, and
-rollback path.
+Data boundary: data goes through configs/student.toml then csv_adapter.py, these set required sections,
+feature columns, task definitions, and data path checks
+Training command/experiment artifacts: the estimators within src/dsm_project/algorithms/student are 
+registered in registry.py and executed with experiment modules, project notebooks, and CLI routines
+Prediction API and User interface: gives model functionality through dsm-project CLI, validates
+inputs and identifies the active model
+Deployment environment, logs, metrics, and alerts: project runs in uv python environment and 
+dsm-project kernel. regular use of logs, pytest, ruff, and evaluation metrics checked for 
+any errors or failures
+Rollback path: would revert to last known commit is necessary
 
 ## Responsible-use boundary
 
-Describe privacy, security, fairness, misuse, uncertainty, and human-oversight
-requirements. State what a successful technical demonstration does not prove.
+Privacy and security: the weather dataset contains no sensitive information 
+Fairness/Misuse/Oversight: this project is intended just for learning purposes, it should
+not be trusted or used for any high stakes decision making
+Uncertainty: this is a prediction model that has some data smoothing, it cannot accurately predict
+extreme weather events 
+Does not prove: a successful demonstration cannot prove real time forcasting or generalization
+outside of the dataset and its boundaries 
