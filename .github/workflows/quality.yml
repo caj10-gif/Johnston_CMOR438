@@ -44,6 +44,9 @@ jobs:
       - name: Build package
         run: uv build
 
+      - name: Prepare Houston daily weather dataset
+        run: uv run python scripts/prepare_HWeather.py
+
       - name: Run tests and executable examples
         run: uv run pytest -q
 
