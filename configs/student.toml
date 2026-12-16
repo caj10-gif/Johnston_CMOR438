@@ -12,18 +12,18 @@ observation_unit = "One calendar day in Houston, TX (29.7604, -95.3698)"
 identifier = "time"
 feature_columns = [
     "weather_code (wmo code)",
-    "temperature_2m_max (Â°C)",
-    "temperature_2m_min (Â°C)",
-    "apparent_temperature_mean (Â°C)",
+    "temperature_2m_max (°C)",
+    "temperature_2m_min (°C)",
+    "apparent_temperature_mean (°C)",
     "precipitation_sum (mm)",
     "wind_speed_10m_max (km/h)",
     "wind_gusts_10m_max (km/h)",
-    "shortwave_radiation_sum (MJ/mÂ²)",
+    "shortwave_radiation_sum (MJ/m²)",
 ]
 
 [tasks.regression]
 name = "Predict Daily Mean Temperature"
-target = "temperature_2m_mean (Â°C)"
+target = "temperature_2m_mean (°C)"
 metric = "root_mean_squared_error"
 
 [tasks.classification]
