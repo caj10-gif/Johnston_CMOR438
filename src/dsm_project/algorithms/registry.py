@@ -6,6 +6,15 @@ from collections.abc import Callable
 from typing import Any
 
 from dsm_project.algorithms.linear import BatchLinearRegressor
+from dsm_project.algorithms.student.clustering.kmeans import (
+    WeatherRegimeClusterer,
+)
+from dsm_project.algorithms.student.linear_models.linear_regression import (
+    RidgeWeatherRegressor,
+)
+from dsm_project.algorithms.student.linear_models.logistic_regression import (
+    LogisticWeatherClassifier,
+)
 
 EstimatorFactory = Callable[..., Any]
 
@@ -14,6 +23,17 @@ EstimatorFactory = Callable[..., Any]
 # this mapping.
 STUDENT_ALGORITHMS: dict[str, EstimatorFactory] = {
     "batch_linear_regression": BatchLinearRegressor,
+    "student_kmeans": WeatherRegimeClusterer,
+    "student_logistic_regression": LogisticWeatherClassifier,    
+    "student_ridge_regression": RidgeWeatherRegressor,
+#    "student_knn": KNN,
+#    "student_cart": DecisionTree,
+#    "student_random_forest": RandomForest,
+#    "student_gradient_boosting": GradientBoosting,
+#    "student_mlp": MLP,
+#    "student_pca": PCA,
+#    "student_kmeans": KMeans,
+#    "student_dbscan": DBSCAN, 
 }
 
 

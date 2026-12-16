@@ -145,6 +145,9 @@ def evaluate_supervised_estimator(
 
     features = dataset.observations.loc[:, task.feature_columns]
     targets = dataset.observations.loc[:, task.target_column]
+    if (task.kind is TaskKind.CLASSIFICATION and 
+        not pd.api.types.is_integer_dtype(targets)):
+        targets = (targets > 0.0).astype(int)
     seed = int(config.split.get("random_state", 438))
     stratify: Any = targets if task.kind is TaskKind.CLASSIFICATION else None
     train_x, test_x, train_y, test_y = train_test_split(

@@ -7,12 +7,16 @@ from dsm_project.algorithms.registry import (
     create_student_algorithm,
     registered_student_algorithms,
 )
+from dsm_project.algorithms.student.linear_models.linear_regression import (
+    RidgeWeatherRegressor,
+)
 
 __all__ = [
     "STUDENT_ALGORITHMS",
     "BatchLinearRegressor",
     "MajorityClassifier",
     "MeanRegressor",
+    "RidgeWeatherRegressor",
     "create_student_algorithm",
     "registered_student_algorithms",
 ]
